@@ -258,20 +258,39 @@ class InfoPanel(QWidget):
         self._set_buttons_state(True)
 
     def disconnect_tunnel(self):
+        print("[disconnect] Starting tunnel disconnect...")
+        self._change_connect_btns_state(True)
+        self.set_available(False)
+
+        targets = [
+            ("tlaskan[0]", self.tlaskans[0]),
+            ("tlaskan[1]", self.tlaskans[1]),
+            ("scales", self.scales),
+            ("tunnel_plc", self.tunnel_plc),
+            ("driver_3d", self.driver_3d),
+            ("driver_2d", self.driver_2d),
+        ]
+
+        failed = []
+        for name, device in targets:
+            try:
+                print(f"[disconnect] Disconnecting {name}...")
+                device.disconnect()
+                print(f"[disconnect] OK: {name} closed gracefully")
+            except Exception as e:
+                failed.append(name)
+                print(f"[disconnect] FAIL: {name} — {type(e).__name__}: {e}")
+
         try:
-            self._change_connect_btns_state(True)
-            self.set_available(False)
-
-            self.tlaskans[0].disconnect()
-            self.tlaskans[1].disconnect()
-            self.scales.disconnect()
-            self.tunnel_plc.disconnect()
-            self.driver_3d.disconnect()
-            self.driver_2d.disconnect()
-
             self._set_buttons_state(False)
+            print("[disconnect] UI buttons reset")
         except Exception as e:
-            print(e)
+            print(f"[disconnect] FAIL: UI buttons reset — {type(e).__name__}: {e}")
+
+        if failed:
+            print(f"[disconnect] Finished with failures: {', '.join(failed)}")
+        else:
+            print("[disconnect] Finished — all connections closed gracefully")
 
     def _change_connect_btns_state(self, state: bool):
         self.ui.connect_tunel_btn.setVisible(state)

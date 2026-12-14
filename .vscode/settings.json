@@ -1,7 +1,12 @@
 {
     "cSpell.words": [
+        "DPLC",
+        "fltr",
+        "frezzes",
+        "Pixmap",
         "tenso",
-        "Tenso"
+        "Tenso",
+        "tlaskans"
     ],
     "python.analysis.extraPaths": [
         "${workspaceFolder}"

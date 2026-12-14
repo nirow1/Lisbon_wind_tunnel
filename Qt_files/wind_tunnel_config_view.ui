@@ -205,19 +205,6 @@ QPushButton:pressed {
                 <item>
                  <widget class="QWidget" name="widget_3" native="true"/>
                 </item>
-                <item>
-                 <widget class="QPushButton" name="restart_chart_btn">
-                  <property name="maximumSize">
-                   <size>
-                    <width>100</width>
-                    <height>30</height>
-                   </size>
-                  </property>
-                  <property name="text">
-                   <string>Reset axis</string>
-                  </property>
-                 </widget>
-                </item>
                </layout>
               </widget>
              </item>

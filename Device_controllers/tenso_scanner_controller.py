@@ -12,7 +12,7 @@ class TensoScannerController(SocketDeviceController):
 
     CSV_HZ_MIN = 10
     CSV_HZ_MAX = 200
-    DEFAULT_CSV_HZ = 200
+    DEFAULT_CSV_HZ = 100
     _GUI_EMIT_PERIOD_S = 0.1
 
     _csv_basename = "tenzoscan_data"
@@ -31,12 +31,19 @@ class TensoScannerController(SocketDeviceController):
         self._csv_period_s = 1.0 / hz
 
     def run(self):
-        while not self.connected:
+        max_attempts = 3
+        for attempt in range(1, max_attempts + 1):
+            print(f"[Tenso {self.ip}] Connect attempt {attempt}/{max_attempts}...")
             if self._connect():
+                print(f"[Tenso {self.ip}] Connected")
                 self._start_streaming()
                 self._join_worker_thread(timeout=None)
                 return
-            time.sleep(2)
+            print(f"[Tenso {self.ip}] Connect attempt {attempt}/{max_attempts} failed")
+            if attempt < max_attempts:
+                time.sleep(2)
+        print(f"[Tenso {self.ip}] Giving up after {max_attempts} attempts — thread closing")
+        self.connected = False
 
     def _connect(self):
         if not self._connect_socket(timeout=2.0):

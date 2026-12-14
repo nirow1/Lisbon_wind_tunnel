@@ -35,8 +35,12 @@ class PLCController(QThread):
             self.exec()
 
     def _connect_to_plc(self):
-        while self._active and not self.connected:
+        max_attempts = 3
+        for attempt in range(1, max_attempts + 1):
+            if not self._active:
+                return
             try:
+                print(f"[PLC {self.ip}] Connect attempt {attempt}/{max_attempts}...")
                 self.plc = client.Client()
                 self.plc.connect(self.ip, 0, 1)
                 if not self._active:
@@ -46,15 +50,25 @@ class PLCController(QThread):
                         pass
                     return
                 self.connected = self.plc.get_connected()
-                self.PLC_CONNECTED.emit(self.connected)
-                break
+                if self.connected:
+                    print(f"[PLC {self.ip}] Connected")
+                    self.PLC_CONNECTED.emit(True)
+                    return
+                print(f"[PLC {self.ip}] Connect returned not connected")
             except Exception as e:
-                print(e)
+                print(f"[PLC {self.ip}] Connect attempt {attempt}/{max_attempts} failed: {e}")
+
+            if attempt < max_attempts:
                 # Interruptible backoff so disconnect does not wait a full 5s
                 for _ in range(50):
                     if not self._active:
                         return
                     sleep(0.1)
+
+        self._active = False
+        self.connected = False
+        print(f"[PLC {self.ip}] Giving up after {max_attempts} attempts — thread closing")
+        self.PLC_CONNECTED.emit(False)
 
     # -------- Write functions ---------
     def _start_watchdog(self):

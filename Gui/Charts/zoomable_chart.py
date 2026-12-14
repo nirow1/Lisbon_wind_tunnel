@@ -1,13 +1,13 @@
-from PySide6.QtCharts import QLineSeries, QChart, QChartView, QDateTimeAxis, QValueAxis
-from PySide6.QtCore import QDateTime
-from PySide6.QtGui import QPainter, Qt
 from PySide6 import QtCore
-from typing import List, Tuple
+from PySide6.QtCharts import QChart, QChartView, QDateTimeAxis, QLineSeries, QValueAxis
+from PySide6.QtCore import QDateTime, QSize
+from PySide6.QtGui import QIcon, QPainter, Qt
+from PySide6.QtWidgets import QPushButton
 
 
 class ZoomableChart(QChartView):
-    def __init__(self, name: str, x_axis_seconds: int, y_axis: Tuple[int, int], line_name: List[str] = None,
-                 line_count: int = 1):
+    def __init__(self, name: str, x_axis_seconds: int, y_axis: tuple[int, int], line_name: list[str] = None,
+                 line_count: int = 1, y_axis_name: str = "Value"):
         super().__init__()
         self.chart = QChart()
         self.chart.setTitle(name)
@@ -27,25 +27,47 @@ class ZoomableChart(QChartView):
 
 
         self.seconds = x_axis_seconds
-        self.max_length = -self.seconds
+        # Cap stored history independently of the visible X window (half an hour).
+        self.max_history_secs = 30 * 60
 
         # Set up axes
         self.axis_x = QDateTimeAxis()
         self.axis_x.setFormat("HH:mm:ss")
         self.axis_x.setTitleText("Time (s)")
+        # Show the live window immediately, before the first sample arrives.
+        now = QDateTime.currentDateTime()
+        self.axis_x.setRange(now.addSecs(-self.seconds), now)
         self.chart.addAxis(self.axis_x, Qt.AlignmentFlag.AlignBottom)
 
         self.axis_y = QValueAxis()
         self.axis_y.setRange(y_axis[0], y_axis[1])
-        self.axis_y.setTitleText("Value")
+        self.axis_y.setTitleText(y_axis_name)
         self.chart.addAxis(self.axis_y, Qt.AlignmentFlag.AlignLeft)
-        self.y_axis_range = (y_axis[0], y_axis[1])
 
         for series in self.series_list:
             series.attachAxis(self.axis_x)
             series.attachAxis(self.axis_y)
 
         self.setRubberBand(QChartView.RubberBand.RectangleRubberBand)  # Enable selection-based zooming
+
+        self.reset_btn = QPushButton(self)
+        self.reset_btn.setIcon(QIcon("./App_data/reset.png"))
+        self.reset_btn.setIconSize(QSize(30, 30))
+        self.reset_btn.setFixedSize(30, 30)
+        self.reset_btn.setFlat(True)
+        self.reset_btn.setStyleSheet("border: none; background: transparent;")
+        self.reset_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.reset_btn.setToolTip("Reset view")
+        self.reset_btn.clicked.connect(self.reset_view)
+        self._position_reset_btn()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._position_reset_btn()
+
+    def _position_reset_btn(self):
+        margin = 20
+        self.reset_btn.move(self.width() - self.reset_btn.width() - margin, margin)
 
     def wheelEvent(self, event):
         self.follow_mode = False
@@ -63,18 +85,31 @@ class ZoomableChart(QChartView):
             self.chart.scroll(-delta.x(), delta.y())
             self.last_mouse_pos = event.pos()
 
+    def _trim_old_points(self, series: QLineSeries, cutoff_msecs: int):
+        """Drop points older than cutoff in one batch (avoid O(n²) remove(0) loops)."""
+        count = series.count()
+        if count == 0:
+            return
+
+        remove_count = 0
+        while remove_count < count and series.at(remove_count).x() < cutoff_msecs:
+            remove_count += 1
+
+        if remove_count > 0:
+            series.removePoints(0, remove_count)
+
     def update_chart(self, values: list):
         current_time = QDateTime.currentDateTime()
+        cutoff_msecs = current_time.addSecs(-self.max_history_secs).toMSecsSinceEpoch()
 
         for series, value in zip(self.series_list, values):
             series.append(current_time.toMSecsSinceEpoch(), value)
-            while series.count() > 0 and series.at(0).x() < current_time.addSecs(self.max_length).toMSecsSinceEpoch():
-                series.remove(0)
+            self._trim_old_points(series, cutoff_msecs)
 
         if self.follow_mode:  # only move X axis in follow mode
             min_time = current_time.addSecs(-self.seconds)
             self.axis_x.setRange(min_time, current_time)
 
-    def reset_axis(self):
+    def reset_view(self):
+        self.chart.zoomReset()
         self.follow_mode = True
-        self.axis_y.setRange(self.y_axis_range[0], self.y_axis_range[1])

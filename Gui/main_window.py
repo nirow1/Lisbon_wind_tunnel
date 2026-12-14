@@ -44,7 +44,7 @@ class MainWindow(QMainWindow):
         self.config_view = ConfigurationView(self.tunnel_plc)
         self.ui.stackedWidget.addWidget(self.config_view)
 
-        self.settings_pg = SettingsView(self.tunnel_plc)
+        self.settings_pg = SettingsView(self.tunnel_plc, self.scale_plc, self.tlaskans)
         self.ui.stackedWidget.addWidget(self.settings_pg)
 
         self.traverser_view = TraverserView(self.driver_3d_plc, self.driver_2d_plc)
@@ -76,7 +76,7 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(QSize(1400, 790))
 
     def _bind_buttons(self):
-        self.ui.pid_settings_pg_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.login_pg))
+        self.ui.settings_pg_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.login_pg))
         self.ui.config_pg_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.config_view))
         self.ui.next_params_pg_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.next_params_pg))
         self.ui.drivers_pg_btn.clicked.connect(self.switch_to_traverser_view)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'wind_tunnel_main_viewisRADE.ui'
+## Form generated from reading UI file 'wind_tunnel_main_viewtvOrPR.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -170,11 +170,11 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_3.addWidget(self.next_params_pg_btn)
 
-        self.pid_settings_pg_btn = QPushButton(self.widget)
-        self.pid_settings_pg_btn.setObjectName(u"pid_settings_pg_btn")
-        self.pid_settings_pg_btn.setMaximumSize(QSize(150, 30))
+        self.settings_pg_btn = QPushButton(self.widget)
+        self.settings_pg_btn.setObjectName(u"settings_pg_btn")
+        self.settings_pg_btn.setMaximumSize(QSize(150, 30))
 
-        self.horizontalLayout_3.addWidget(self.pid_settings_pg_btn)
+        self.horizontalLayout_3.addWidget(self.settings_pg_btn)
 
 
         self.verticalLayout_6.addWidget(self.widget)
@@ -808,7 +808,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stackedWidget.setCurrentIndex(0)
+        self.stackedWidget.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -821,7 +821,7 @@ class Ui_MainWindow(object):
         self.scales_pg_btn.setText(QCoreApplication.translate("MainWindow", u"Balances", None))
         self.pressures_pg_btn.setText(QCoreApplication.translate("MainWindow", u"Pressures", None))
         self.next_params_pg_btn.setText(QCoreApplication.translate("MainWindow", u"System params", None))
-        self.pid_settings_pg_btn.setText(QCoreApplication.translate("MainWindow", u"PID", None))
+        self.settings_pg_btn.setText(QCoreApplication.translate("MainWindow", u"Settings", None))
         self.label_9.setText(QCoreApplication.translate("MainWindow", u"Measurements", None))
         self.label_14.setText(QCoreApplication.translate("MainWindow", u"Temperature input RAW:", None))
         self.temp_in_raw_lbl.setText(QCoreApplication.translate("MainWindow", u"0.00", None))

@@ -71,160 +71,766 @@ QPushButton:pressed {
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QTableWidget" name="tableWidget">
-     <row>
-      <property name="text">
-       <string>Quantization noise clipping</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Kalman Q parameter</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Kalman R parameter</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Enable adaptive Kp for PID</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Adaptive Kp PID – low speed</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Adaptive Kp PID – value for low speed</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Adaptive Kp PID – high speed</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Adaptive Kp PID – value for high speed</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>PID Kp parameter</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>PID Ti parameter</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>PID Td parameter</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>PID deadband</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>D‑term filter coefficient</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Enable D‑term calculation from Process Value</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Enable P‑term calculation from Process Value</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Enable Feed Forward</string>
-      </property>
-     </row>
-     <row>
-      <property name="text">
-       <string>Feed Forward for step change</string>
-      </property>
-     </row>
-     <column>
-      <property name="text">
-       <string>Default</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>Current</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>Requested</string>
-      </property>
-     </column>
-    </widget>
-   </item>
-   <item>
-    <widget class="QWidget" name="widget" native="true">
+    <widget class="QWidget" name="widget_3" native="true">
      <property name="minimumSize">
       <size>
-       <width>0</width>
-       <height>50</height>
+       <width>40</width>
+       <height>40</height>
       </size>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="maximumSize">
+      <size>
+       <width>16777</width>
+       <height>40</height>
+      </size>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <property name="spacing">
+       <number>6</number>
+      </property>
       <property name="leftMargin">
-       <number>0</number>
+       <number>3</number>
       </property>
       <property name="topMargin">
-       <number>0</number>
+       <number>3</number>
       </property>
       <property name="rightMargin">
-       <number>0</number>
+       <number>3</number>
       </property>
       <property name="bottomMargin">
-       <number>0</number>
+       <number>3</number>
       </property>
       <item>
-       <widget class="QWidget" name="widget_2" native="true"/>
-      </item>
-      <item>
-       <widget class="QPushButton" name="default_settings_btn">
+       <widget class="QPushButton" name="pid_btn">
         <property name="maximumSize">
          <size>
-          <width>100</width>
+          <width>120</width>
           <height>35</height>
          </size>
         </property>
         <property name="text">
-         <string>Default </string>
+         <string>PID</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="set_changes_btn">
+       <widget class="QPushButton" name="balances_btn">
         <property name="maximumSize">
          <size>
-          <width>100</width>
+          <width>120</width>
           <height>35</height>
          </size>
         </property>
         <property name="text">
-         <string>Save</string>
+         <string>Balances</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="acquisition_btn">
+        <property name="maximumSize">
+         <size>
+          <width>120</width>
+          <height>35</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>Acquisition Rate</string>
         </property>
        </widget>
       </item>
      </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="stackedWidget">
+     <property name="currentIndex">
+      <number>2</number>
+     </property>
+     <widget class="QWidget" name="pid_pg">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QTableWidget" name="pid_tw">
+         <row>
+          <property name="text">
+           <string>Quantization noise clipping</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Kalman Q parameter</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Kalman R parameter</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Enable adaptive Kp for PID</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Adaptive Kp PID – low speed</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Adaptive Kp PID – value for low speed</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Adaptive Kp PID – high speed</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Adaptive Kp PID – value for high speed</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>PID Kp parameter</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>PID Ti parameter</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>PID Td parameter</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>PID deadband</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>D‑term filter coefficient</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Enable D‑term calculation from Process Value</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Enable P‑term calculation from Process Value</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Enable Feed Forward</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>Feed Forward for step change</string>
+          </property>
+         </row>
+         <column>
+          <property name="text">
+           <string>Default</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Current</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Requested</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget" native="true">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QWidget" name="widget_2" native="true"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="default_pid_btn">
+            <property name="maximumSize">
+             <size>
+              <width>100</width>
+              <height>35</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Default </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="save_pid_btn">
+            <property name="maximumSize">
+             <size>
+              <width>100</width>
+              <height>35</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Save</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="balances_pg">
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QWidget" name="widget_8" native="true">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_8">
+          <item>
+           <widget class="QLabel" name="label_4">
+            <property name="text">
+             <string>Load from excel:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="load_coefs_le">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>30</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="load_coefs_btn">
+            <property name="minimumSize">
+             <size>
+              <width>30</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>30</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="text">
+             <string/>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>30</width>
+              <height>30</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="coefficient_tw">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>245</height>
+          </size>
+         </property>
+         <row>
+          <property name="text">
+           <string>S1</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>S2</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>S3</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>S4</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>S5</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>S6</string>
+          </property>
+         </row>
+         <row>
+          <property name="text">
+           <string>offset</string>
+          </property>
+         </row>
+         <column>
+          <property name="text">
+           <string>Fx</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Fy</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Fz</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Mx</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>My</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Mz</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_5" native="true">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_6">
+          <item>
+           <widget class="QWidget" name="widget_6" native="true"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="default_balance_btn">
+            <property name="maximumSize">
+             <size>
+              <width>100</width>
+              <height>35</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Default</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="save_balance_btn">
+            <property name="maximumSize">
+             <size>
+              <width>100</width>
+              <height>35</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Save</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_4" native="true"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="acquisition_pg">
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QWidget" name="widget_9" native="true">
+         <property name="maximumSize">
+          <size>
+           <width>800</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_10">
+          <item>
+           <widget class="QLabel" name="label_5">
+            <property name="text">
+             <string>Tenso scan saving frequency:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="tenso_frequency_le">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="text">
+             <string/>
+            </property>
+            <property name="placeholderText">
+             <string>1-200</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="tenso_frequency_bnt">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Set</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label">
+            <property name="text">
+             <string>Currently:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="tenso_cur_acq">
+            <property name="maximumSize">
+             <size>
+              <width>60</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>100</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_14">
+            <property name="maximumSize">
+             <size>
+              <width>30</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Hz</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_11" native="true">
+         <property name="maximumSize">
+          <size>
+           <width>800</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_11">
+          <item>
+           <widget class="QLabel" name="label_6">
+            <property name="text">
+             <string>Pressue device 1 saving frequency:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="tlaskan_1_frequency_le">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>1-50</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="tlaskan_1_frequency_bnt">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Set</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_2">
+            <property name="text">
+             <string>Currently:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="tlaskan_1_cur_acq">
+            <property name="maximumSize">
+             <size>
+              <width>60</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>25</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_18">
+            <property name="maximumSize">
+             <size>
+              <width>30</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Hz</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_12" native="true">
+         <property name="maximumSize">
+          <size>
+           <width>800</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_12">
+          <item>
+           <widget class="QLabel" name="label_7">
+            <property name="text">
+             <string>Pressue device 2 saving frequency:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="tlaskan_2_frequency_le">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>1-50</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="tlaskan_2_frequency_bnt_3">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Set</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_3">
+            <property name="text">
+             <string>Currently:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="tlaskan_2_cur_acq">
+            <property name="maximumSize">
+             <size>
+              <width>60</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>25</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_20">
+            <property name="maximumSize">
+             <size>
+              <width>30</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Hz</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_13" native="true">
+         <property name="maximumSize">
+          <size>
+           <width>800</width>
+           <height>50</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_13">
+          <item>
+           <widget class="QLabel" name="label_8">
+            <property name="text">
+             <string>Tunnel data saving frequency:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="tunnel_frequency_le">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>1-10</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="tunnel_frequency_bnt">
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Set</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_9">
+            <property name="text">
+             <string>Currently:</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="tunnel_cur_acq">
+            <property name="maximumSize">
+             <size>
+              <width>60</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>10</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_19">
+            <property name="maximumSize">
+             <size>
+              <width>30</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Hz</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_7" native="true"/>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </item>
   </layout>

@@ -45,9 +45,6 @@ class ConfigurationView(QWidget):
         self.ui.stackedWidget.setCurrentWidget(self.ui.chart_pg)
 
     def _bind_buttons(self):
-        # saving handling
-        self.ui.restart_chart_btn.clicked.connect(self.chart.reset_axis)
-
         self.ui.chart_pg_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.chart_pg))
         self.ui.test_plan_pg_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.test_plan_pg))
 

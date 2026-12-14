@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'wind_tunnel_config_viewZHgVAi.ui'
+## Form generated from reading UI file 'wind_tunnel_config_viewqhzQpS.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -131,12 +131,6 @@ class Ui_Form(object):
 
         self.horizontalLayout_2.addWidget(self.widget_3)
 
-        self.restart_chart_btn = QPushButton(self.widget_5)
-        self.restart_chart_btn.setObjectName(u"restart_chart_btn")
-        self.restart_chart_btn.setMaximumSize(QSize(100, 30))
-
-        self.horizontalLayout_2.addWidget(self.restart_chart_btn)
-
 
         self.scale_chart.addWidget(self.widget_5)
 
@@ -176,6 +170,5 @@ class Ui_Form(object):
         Form.setWindowTitle(QCoreApplication.translate("Form", u"Form", None))
         self.chart_pg_btn.setText(QCoreApplication.translate("Form", u"Chart", None))
         self.test_plan_pg_btn.setText(QCoreApplication.translate("Form", u"Test Plan", None))
-        self.restart_chart_btn.setText(QCoreApplication.translate("Form", u"Reset axis", None))
     # retranslateUi
 

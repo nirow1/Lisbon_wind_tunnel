@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'wind_tunnel_pressure_viewBnrwyc.ui'
+## Form generated from reading UI file 'wind_tunnel_pressure_viewTqQDrx.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -363,12 +363,6 @@ class Ui_Form(object):
 
         self.horizontalLayout_2.addWidget(self.label_2)
 
-        self.reset_pressure_chart_btn = QPushButton(self.widget_56)
-        self.reset_pressure_chart_btn.setObjectName(u"reset_pressure_chart_btn")
-        self.reset_pressure_chart_btn.setMaximumSize(QSize(100, 30))
-
-        self.horizontalLayout_2.addWidget(self.reset_pressure_chart_btn)
-
 
         self.verticalLayout_3.addWidget(self.widget_56)
 
@@ -650,12 +644,6 @@ class Ui_Form(object):
 
         self.horizontalLayout.addWidget(self.label_14)
 
-        self.reset_pressure_chart_btn_2 = QPushButton(self.widget_57)
-        self.reset_pressure_chart_btn_2.setObjectName(u"reset_pressure_chart_btn_2")
-        self.reset_pressure_chart_btn_2.setMaximumSize(QSize(100, 30))
-
-        self.horizontalLayout.addWidget(self.reset_pressure_chart_btn_2)
-
 
         self.verticalLayout_2.addWidget(self.widget_57)
 
@@ -690,7 +678,7 @@ class Ui_Form(object):
 
         self.retranslateUi(Form)
 
-        self.stackedWidget_3.setCurrentIndex(0)
+        self.stackedWidget_3.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(Form)
@@ -738,7 +726,6 @@ class Ui_Form(object):
         self.label_50.setText(QCoreApplication.translate("Form", u"Pa", None))
         self.label_49.setText(QCoreApplication.translate("Form", u"Pa", None))
         self.label_2.setText(QCoreApplication.translate("Form", u"Device 1", None))
-        self.reset_pressure_chart_btn.setText(QCoreApplication.translate("Form", u"Reset axis", None))
         self.tare_device_1_btn.setText(QCoreApplication.translate("Form", u"Tare", None))
         self.lbl_2.setText(QCoreApplication.translate("Form", u"Device 2 not connected", None))
         self.label_28.setText(QCoreApplication.translate("Form", u"Pa", None))
@@ -778,7 +765,6 @@ class Ui_Form(object):
         self.label_38.setText(QCoreApplication.translate("Form", u"Pa", None))
         self.label_37.setText(QCoreApplication.translate("Form", u"Pa", None))
         self.label_14.setText(QCoreApplication.translate("Form", u"Device 2", None))
-        self.reset_pressure_chart_btn_2.setText(QCoreApplication.translate("Form", u"Reset axis", None))
         self.tare_device_2_btn.setText(QCoreApplication.translate("Form", u"Tare", None))
     # retranslateUi
 

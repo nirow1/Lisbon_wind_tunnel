@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'wind_tunnel_scale_viewusGGJd.ui'
+## Form generated from reading UI file 'wind_tunnel_scale_viewOTSjAl.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -15,10 +15,9 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QGridLayout, QHBoxLayout, QHeaderView,
-    QLabel, QLineEdit, QPushButton, QSizePolicy,
-    QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout,
-    QWidget)
+from PySide6.QtWidgets import (QApplication, QGridLayout, QHBoxLayout, QLabel,
+    QLineEdit, QPushButton, QSizePolicy, QStackedWidget,
+    QVBoxLayout, QWidget)
 
 class Ui_Form(object):
     def setupUi(self, Form):
@@ -143,12 +142,6 @@ class Ui_Form(object):
 
         self.horizontalLayout.addWidget(self.test_plan_pg_btn)
 
-        self.log_in_pg_btn = QPushButton(self.widget)
-        self.log_in_pg_btn.setObjectName(u"log_in_pg_btn")
-        self.log_in_pg_btn.setMaximumSize(QSize(100, 35))
-
-        self.horizontalLayout.addWidget(self.log_in_pg_btn)
-
 
         self.verticalLayout_6.addWidget(self.widget)
 
@@ -244,12 +237,6 @@ class Ui_Form(object):
         self.mz_lbl.setMaximumSize(QSize(70, 16777215))
 
         self.horizontalLayout_21.addWidget(self.mz_lbl)
-
-        self.reset_scale_chart_btn = QPushButton(self.widget_45)
-        self.reset_scale_chart_btn.setObjectName(u"reset_scale_chart_btn")
-        self.reset_scale_chart_btn.setMaximumSize(QSize(100, 30))
-
-        self.horizontalLayout_21.addWidget(self.reset_scale_chart_btn)
 
 
         self.verticalLayout_2.addWidget(self.widget_45)
@@ -490,204 +477,6 @@ class Ui_Form(object):
         self.verticalLayout_4.addWidget(self.widget_205)
 
         self.stackedWidget.addWidget(self.test_plan_pg)
-        self.settings_pg = QWidget()
-        self.settings_pg.setObjectName(u"settings_pg")
-        self.verticalLayout_5 = QVBoxLayout(self.settings_pg)
-        self.verticalLayout_5.setObjectName(u"verticalLayout_5")
-        self.widget_8 = QWidget(self.settings_pg)
-        self.widget_8.setObjectName(u"widget_8")
-        self.widget_8.setMaximumSize(QSize(16777215, 50))
-        self.horizontalLayout_8 = QHBoxLayout(self.widget_8)
-        self.horizontalLayout_8.setObjectName(u"horizontalLayout_8")
-        self.label_4 = QLabel(self.widget_8)
-        self.label_4.setObjectName(u"label_4")
-
-        self.horizontalLayout_8.addWidget(self.label_4)
-
-        self.load_coefs_le = QLineEdit(self.widget_8)
-        self.load_coefs_le.setObjectName(u"load_coefs_le")
-        self.load_coefs_le.setMaximumSize(QSize(16777215, 30))
-
-        self.horizontalLayout_8.addWidget(self.load_coefs_le)
-
-        self.load_coefs_btn = QPushButton(self.widget_8)
-        self.load_coefs_btn.setObjectName(u"load_coefs_btn")
-        self.load_coefs_btn.setMinimumSize(QSize(30, 30))
-        self.load_coefs_btn.setMaximumSize(QSize(30, 30))
-        self.load_coefs_btn.setIconSize(QSize(30, 30))
-
-        self.horizontalLayout_8.addWidget(self.load_coefs_btn)
-
-
-        self.verticalLayout_5.addWidget(self.widget_8)
-
-        self.tableWidget = QTableWidget(self.settings_pg)
-        if (self.tableWidget.columnCount() < 6):
-            self.tableWidget.setColumnCount(6)
-        __qtablewidgetitem = QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(0, __qtablewidgetitem)
-        __qtablewidgetitem1 = QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(1, __qtablewidgetitem1)
-        __qtablewidgetitem2 = QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(2, __qtablewidgetitem2)
-        __qtablewidgetitem3 = QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(3, __qtablewidgetitem3)
-        __qtablewidgetitem4 = QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(4, __qtablewidgetitem4)
-        __qtablewidgetitem5 = QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(5, __qtablewidgetitem5)
-        if (self.tableWidget.rowCount() < 7):
-            self.tableWidget.setRowCount(7)
-        __qtablewidgetitem6 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(0, __qtablewidgetitem6)
-        __qtablewidgetitem7 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(1, __qtablewidgetitem7)
-        __qtablewidgetitem8 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(2, __qtablewidgetitem8)
-        __qtablewidgetitem9 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(3, __qtablewidgetitem9)
-        __qtablewidgetitem10 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(4, __qtablewidgetitem10)
-        __qtablewidgetitem11 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(5, __qtablewidgetitem11)
-        __qtablewidgetitem12 = QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(6, __qtablewidgetitem12)
-        self.tableWidget.setObjectName(u"tableWidget")
-        self.tableWidget.setMaximumSize(QSize(16777215, 245))
-
-        self.verticalLayout_5.addWidget(self.tableWidget)
-
-        self.widget_5 = QWidget(self.settings_pg)
-        self.widget_5.setObjectName(u"widget_5")
-        self.widget_5.setMaximumSize(QSize(16777215, 50))
-        self.horizontalLayout_6 = QHBoxLayout(self.widget_5)
-        self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
-        self.widget_6 = QWidget(self.widget_5)
-        self.widget_6.setObjectName(u"widget_6")
-
-        self.horizontalLayout_6.addWidget(self.widget_6)
-
-        self.default_settings_btn = QPushButton(self.widget_5)
-        self.default_settings_btn.setObjectName(u"default_settings_btn")
-        self.default_settings_btn.setMaximumSize(QSize(100, 35))
-
-        self.horizontalLayout_6.addWidget(self.default_settings_btn)
-
-        self.save_settings_btn = QPushButton(self.widget_5)
-        self.save_settings_btn.setObjectName(u"save_settings_btn")
-        self.save_settings_btn.setMaximumSize(QSize(100, 35))
-
-        self.horizontalLayout_6.addWidget(self.save_settings_btn)
-
-
-        self.verticalLayout_5.addWidget(self.widget_5)
-
-        self.widget_7 = QWidget(self.settings_pg)
-        self.widget_7.setObjectName(u"widget_7")
-        self.verticalLayout_7 = QVBoxLayout(self.widget_7)
-        self.verticalLayout_7.setObjectName(u"verticalLayout_7")
-        self.widget_9 = QWidget(self.widget_7)
-        self.widget_9.setObjectName(u"widget_9")
-        self.widget_9.setMaximumSize(QSize(400, 50))
-        self.horizontalLayout_10 = QHBoxLayout(self.widget_9)
-        self.horizontalLayout_10.setObjectName(u"horizontalLayout_10")
-        self.label_5 = QLabel(self.widget_9)
-        self.label_5.setObjectName(u"label_5")
-        self.label_5.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
-
-        self.horizontalLayout_10.addWidget(self.label_5)
-
-        self.tenso_frequency_le = QLineEdit(self.widget_9)
-        self.tenso_frequency_le.setObjectName(u"tenso_frequency_le")
-        self.tenso_frequency_le.setMaximumSize(QSize(70, 30))
-
-        self.horizontalLayout_10.addWidget(self.tenso_frequency_le)
-
-        self.tenso_frequency_bnt = QPushButton(self.widget_9)
-        self.tenso_frequency_bnt.setObjectName(u"tenso_frequency_bnt")
-        self.tenso_frequency_bnt.setMaximumSize(QSize(70, 30))
-
-        self.horizontalLayout_10.addWidget(self.tenso_frequency_bnt)
-
-
-        self.verticalLayout_7.addWidget(self.widget_9)
-
-
-        self.verticalLayout_5.addWidget(self.widget_7)
-
-        self.stackedWidget.addWidget(self.settings_pg)
-        self.log_in_pg = QWidget()
-        self.log_in_pg.setObjectName(u"log_in_pg")
-        self.horizontalLayout_2 = QHBoxLayout(self.log_in_pg)
-        self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
-        self.widget_200 = QWidget(self.log_in_pg)
-        self.widget_200.setObjectName(u"widget_200")
-        self.widget_200.setMaximumSize(QSize(300, 200))
-        self.verticalLayout_3 = QVBoxLayout(self.widget_200)
-        self.verticalLayout_3.setObjectName(u"verticalLayout_3")
-        self.widget_2 = QWidget(self.widget_200)
-        self.widget_2.setObjectName(u"widget_2")
-        self.widget_2.setMaximumSize(QSize(16777215, 40))
-        self.horizontalLayout_3 = QHBoxLayout(self.widget_2)
-        self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
-        self.horizontalLayout_3.setContentsMargins(0, 0, 0, 0)
-        self.label = QLabel(self.widget_2)
-        self.label.setObjectName(u"label")
-        self.label.setMaximumSize(QSize(100, 16777215))
-        self.label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
-
-        self.horizontalLayout_3.addWidget(self.label)
-
-        self.user_name_le = QLineEdit(self.widget_2)
-        self.user_name_le.setObjectName(u"user_name_le")
-        self.user_name_le.setMaximumSize(QSize(150, 35))
-
-        self.horizontalLayout_3.addWidget(self.user_name_le)
-
-
-        self.verticalLayout_3.addWidget(self.widget_2)
-
-        self.widget_3 = QWidget(self.widget_200)
-        self.widget_3.setObjectName(u"widget_3")
-        self.widget_3.setMaximumSize(QSize(16777215, 40))
-        self.horizontalLayout_4 = QHBoxLayout(self.widget_3)
-        self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
-        self.horizontalLayout_4.setContentsMargins(0, 0, 0, 0)
-        self.label_3 = QLabel(self.widget_3)
-        self.label_3.setObjectName(u"label_3")
-        self.label_3.setMaximumSize(QSize(100, 16777215))
-        self.label_3.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
-
-        self.horizontalLayout_4.addWidget(self.label_3)
-
-        self.password_le = QLineEdit(self.widget_3)
-        self.password_le.setObjectName(u"password_le")
-        self.password_le.setMaximumSize(QSize(150, 35))
-
-        self.horizontalLayout_4.addWidget(self.password_le)
-
-
-        self.verticalLayout_3.addWidget(self.widget_3)
-
-        self.widget_4 = QWidget(self.widget_200)
-        self.widget_4.setObjectName(u"widget_4")
-        self.widget_4.setMaximumSize(QSize(16777215, 40))
-        self.horizontalLayout_5 = QHBoxLayout(self.widget_4)
-        self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
-        self.horizontalLayout_5.setContentsMargins(0, 0, 0, 0)
-        self.settings_cont_btn = QPushButton(self.widget_4)
-        self.settings_cont_btn.setObjectName(u"settings_cont_btn")
-        self.settings_cont_btn.setMaximumSize(QSize(100, 35))
-
-        self.horizontalLayout_5.addWidget(self.settings_cont_btn)
-
-
-        self.verticalLayout_3.addWidget(self.widget_4)
-
-
-        self.horizontalLayout_2.addWidget(self.widget_200)
-
-        self.stackedWidget.addWidget(self.log_in_pg)
 
         self.verticalLayout_6.addWidget(self.stackedWidget)
 
@@ -708,7 +497,6 @@ class Ui_Form(object):
         self.lbl.setText(QCoreApplication.translate("Form", u"Scales not connected", None))
         self.chart_pg_btn.setText(QCoreApplication.translate("Form", u"Chart", None))
         self.test_plan_pg_btn.setText(QCoreApplication.translate("Form", u"Test plan", None))
-        self.log_in_pg_btn.setText(QCoreApplication.translate("Form", u"Settings", None))
         self.label_16.setText(QCoreApplication.translate("Form", u"Fx:", None))
         self.fx_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
         self.label_18.setText(QCoreApplication.translate("Form", u"Fy:", None))
@@ -721,7 +509,6 @@ class Ui_Form(object):
         self.my_lbl.setText(QCoreApplication.translate("Form", u"00.0", None))
         self.label_22.setText(QCoreApplication.translate("Form", u"Mz:", None))
         self.mz_lbl.setText(QCoreApplication.translate("Form", u"00.0", None))
-        self.reset_scale_chart_btn.setText(QCoreApplication.translate("Form", u"Reset axis", None))
         self.label_24.setText(QCoreApplication.translate("Form", u"Current Pitch:", None))
         self.current_pitch_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
         self.label_26.setText(QCoreApplication.translate("Form", u"Current Roll:", None))
@@ -736,40 +523,5 @@ class Ui_Form(object):
         self.set_yaw_btn.setText(QCoreApplication.translate("Form", u"Set", None))
         self.stop_scale_btn.setText(QCoreApplication.translate("Form", u"Stop", None))
         self.tare_btn.setText(QCoreApplication.translate("Form", u"Tare", None))
-        self.label_4.setText(QCoreApplication.translate("Form", u"Load from excel:", None))
-        self.load_coefs_btn.setText("")
-        ___qtablewidgetitem = self.tableWidget.horizontalHeaderItem(0)
-        ___qtablewidgetitem.setText(QCoreApplication.translate("Form", u"Fx", None))
-        ___qtablewidgetitem1 = self.tableWidget.horizontalHeaderItem(1)
-        ___qtablewidgetitem1.setText(QCoreApplication.translate("Form", u"Fy", None))
-        ___qtablewidgetitem2 = self.tableWidget.horizontalHeaderItem(2)
-        ___qtablewidgetitem2.setText(QCoreApplication.translate("Form", u"Fz", None))
-        ___qtablewidgetitem3 = self.tableWidget.horizontalHeaderItem(3)
-        ___qtablewidgetitem3.setText(QCoreApplication.translate("Form", u"Mx", None))
-        ___qtablewidgetitem4 = self.tableWidget.horizontalHeaderItem(4)
-        ___qtablewidgetitem4.setText(QCoreApplication.translate("Form", u"My", None))
-        ___qtablewidgetitem5 = self.tableWidget.horizontalHeaderItem(5)
-        ___qtablewidgetitem5.setText(QCoreApplication.translate("Form", u"Mz", None))
-        ___qtablewidgetitem6 = self.tableWidget.verticalHeaderItem(0)
-        ___qtablewidgetitem6.setText(QCoreApplication.translate("Form", u"S1", None))
-        ___qtablewidgetitem7 = self.tableWidget.verticalHeaderItem(1)
-        ___qtablewidgetitem7.setText(QCoreApplication.translate("Form", u"S2", None))
-        ___qtablewidgetitem8 = self.tableWidget.verticalHeaderItem(2)
-        ___qtablewidgetitem8.setText(QCoreApplication.translate("Form", u"S3", None))
-        ___qtablewidgetitem9 = self.tableWidget.verticalHeaderItem(3)
-        ___qtablewidgetitem9.setText(QCoreApplication.translate("Form", u"S4", None))
-        ___qtablewidgetitem10 = self.tableWidget.verticalHeaderItem(4)
-        ___qtablewidgetitem10.setText(QCoreApplication.translate("Form", u"S5", None))
-        ___qtablewidgetitem11 = self.tableWidget.verticalHeaderItem(5)
-        ___qtablewidgetitem11.setText(QCoreApplication.translate("Form", u"S6", None))
-        ___qtablewidgetitem12 = self.tableWidget.verticalHeaderItem(6)
-        ___qtablewidgetitem12.setText(QCoreApplication.translate("Form", u"offset", None))
-        self.default_settings_btn.setText(QCoreApplication.translate("Form", u"Default", None))
-        self.save_settings_btn.setText(QCoreApplication.translate("Form", u"Save", None))
-        self.label_5.setText(QCoreApplication.translate("Form", u"Tenso scan saving frequency:", None))
-        self.tenso_frequency_bnt.setText(QCoreApplication.translate("Form", u"Set", None))
-        self.label.setText(QCoreApplication.translate("Form", u"User name:", None))
-        self.label_3.setText(QCoreApplication.translate("Form", u"Password:", None))
-        self.settings_cont_btn.setText(QCoreApplication.translate("Form", u"Log in", None))
     # retranslateUi
 

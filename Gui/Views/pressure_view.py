@@ -16,7 +16,7 @@ class PressureView(QWidget):
 
         self.pressure_chart_1 = ZoomableChart("pressure 1",
                                               x_axis_seconds=600,
-                                              y_axis=(-500, 500),
+                                              y_axis=(-1000, 1000),
                                               line_name=[f"P{i}" for i in range(1,13)],
                                               line_count=12)
         self.ui.pressure_chart_lo.addWidget(self.pressure_chart_1)
@@ -38,9 +38,6 @@ class PressureView(QWidget):
     def _bind_buttons(self):
         self.ui.page_1_btn.clicked.connect(lambda: self.ui.stackedWidget_3.setCurrentWidget(self.ui.page))
         self.ui.page_2_btn.clicked.connect(lambda: self.ui.stackedWidget_3.setCurrentWidget(self.ui.page_2))
-
-        self.ui.reset_pressure_chart_btn.clicked.connect(self.pressure_chart_1.reset_axis)
-        self.ui.reset_pressure_chart_btn_2.clicked.connect(self.pressure_chart_2.reset_axis)
 
         self.ui.tare_device_1_btn.clicked.connect(self.tlaskan_1.tare)
         self.ui.tare_device_2_btn.clicked.connect(self.tlaskan_2.tare)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'test_plan_widgetJrrSrC.ui'
+## Form generated from reading UI file 'test_plan_widgetTIPOBp.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -147,6 +147,7 @@ class Ui_Form(object):
         self.widget_205.setObjectName(u"widget_205")
         self.verticalLayout_3 = QVBoxLayout(self.widget_205)
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
+        self.verticalLayout_3.setContentsMargins(3, 3, 3, 3)
         self.widget_14 = QWidget(self.widget_205)
         self.widget_14.setObjectName(u"widget_14")
         self.widget_14.setMaximumSize(QSize(16777215, 70))
