@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'wind_tunnel_traverser_viewJFdMkl.ui'
+## Form generated from reading UI file 'wind_tunnel_traverser_viewhwBwlg.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -641,10 +641,10 @@ class Ui_Form(object):
         self.label_20.setText(QCoreApplication.translate("Form", u"Position X Y:", None))
         self.lbl_2.setText(QCoreApplication.translate("Form", u"Driver 2d not connected", None))
         self.label.setText(QCoreApplication.translate("Form", u"Pos X:", None))
-        self.pos_x_2d_lbl.setText(QCoreApplication.translate("Form", u"0.000", None))
+        self.pos_x_2d_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
         self.label_5.setText(QCoreApplication.translate("Form", u"mm", None))
         self.label_2.setText(QCoreApplication.translate("Form", u"Pos Y:", None))
-        self.pos_y_2d_lbl.setText(QCoreApplication.translate("Form", u"0.000", None))
+        self.pos_y_2d_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
         self.label_6.setText(QCoreApplication.translate("Form", u"mm", None))
         self.set_pos_x_2d_btn.setText(QCoreApplication.translate("Form", u"Set", None))
         self.set_pos_y_2d_btn.setText(QCoreApplication.translate("Form", u"Set", None))
@@ -655,14 +655,14 @@ class Ui_Form(object):
         self.label_19.setText(QCoreApplication.translate("Form", u"Field X Y:", None))
         self.label_17.setText(QCoreApplication.translate("Form", u"Field X Z:", None))
         self.lbl_3.setText(QCoreApplication.translate("Form", u"Driver 3d not connected", None))
-        self.set_pos_y_3d_lbl.setText(QCoreApplication.translate("Form", u"0.000", None))
-        self.set_pos_x_3d_lbl.setText(QCoreApplication.translate("Form", u"0.000", None))
+        self.set_pos_y_3d_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
+        self.set_pos_x_3d_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
         self.label_12.setText(QCoreApplication.translate("Form", u"mm", None))
         self.label_9.setText(QCoreApplication.translate("Form", u"Pos X:", None))
         self.label_11.setText(QCoreApplication.translate("Form", u"Pos Y:", None))
         self.label_10.setText(QCoreApplication.translate("Form", u"mm", None))
         self.label_16.setText(QCoreApplication.translate("Form", u"Pos Z:", None))
-        self.set_pos_z_3d_lbl.setText(QCoreApplication.translate("Form", u"0.000", None))
+        self.set_pos_z_3d_lbl.setText(QCoreApplication.translate("Form", u"0.00", None))
         self.label_18.setText(QCoreApplication.translate("Form", u"mm", None))
         self.set_pos_x_3d_btn.setText(QCoreApplication.translate("Form", u"Set", None))
         self.set_pos_y_3d_btn.setText(QCoreApplication.translate("Form", u"Set", None))

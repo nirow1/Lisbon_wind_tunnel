@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QLabel, QWidget
 
+from Device_controllers.tlaskan_controller import TlaskanController
 from Gui.Charts.zoomable_chart import ZoomableChart
 from Qt_files.Qt_python.ui_wind_tunnel_pressure_view import Ui_Form
 
@@ -10,8 +11,8 @@ class PressureView(QWidget):
         self.ui = Ui_Form()
         self.ui.setupUi(self)
 
-        self.tlaskan_1 = tlaskans[0]
-        self.tlaskan_2 = tlaskans[1]
+        self.tlaskan_1: TlaskanController = tlaskans[0]
+        self.tlaskan_2: TlaskanController = tlaskans[1]
 
         self.pressure_chart_1 = ZoomableChart("pressure 1",
                                               x_axis_seconds=600,

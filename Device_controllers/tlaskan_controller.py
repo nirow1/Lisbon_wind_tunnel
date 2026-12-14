@@ -108,7 +108,6 @@ class TlaskanController(SocketDeviceController):
                     self._last_raw_pressures[i] - self._tare_offsets[i]
                     for i in range(len(pressures))
                 ]
-                self._print_data_line(self.processed_pressure)
                 emit_counter += 1
                 if emit_counter % 10 == 0:
                     self.PRESSURE_DATA.emit(self.processed_pressure)
