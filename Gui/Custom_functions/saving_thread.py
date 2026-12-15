@@ -6,11 +6,15 @@ from PySide6.QtCore import QObject, QTimer
 
 
 class SavingThread(QObject):
-    def __init__(self, interval=1000):
+    SAVE_HZ_MIN = 1
+    SAVE_HZ_MAX = 10
+    DEFAULT_SAVE_HZ = 5
+
+    def __init__(self, hz: int = DEFAULT_SAVE_HZ):
         super().__init__()
 
         self.save_timer = QTimer()
-        self.save_timer.setInterval(interval)
+        self.set_save_hz(hz)
         self.save_timer.timeout.connect(self._save_data)
 
         self.data_to_save = {}
@@ -22,6 +26,12 @@ class SavingThread(QObject):
         self._save_path = ""
         self.save_count = 0
         self.save_duration = 0
+
+    def set_save_hz(self, hz: int) -> int:
+        hz = max(self.SAVE_HZ_MIN, min(self.SAVE_HZ_MAX, int(hz)))
+        self._save_hz = hz
+        self.save_timer.setInterval(int(round(1000 / hz)))
+        return hz
 
     def start_saving(self):
         self.saving = True

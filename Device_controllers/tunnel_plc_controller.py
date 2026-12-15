@@ -45,8 +45,8 @@ class TunnelPLCController(PLCController):
                 self.DRIVER_DATA.emit(main_data_dict[2])
                 self.SAFETY_DIAGNOSTICS.emit(main_data_dict[3])
                 self.PAPAGO_DATA.emit(main_data_dict[4])
-            except Exception as e:
-                print(e)
+            except Exception:
+                pass
 
             time.sleep(0.1)
 
@@ -139,8 +139,7 @@ class TunnelPLCController(PLCController):
                 }
             ]
 
-        except Exception as e:
-            print(e)
+        except Exception:
             self._stop_timers()
             return None
 

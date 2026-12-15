@@ -55,9 +55,7 @@ class TlaskanController(SocketDeviceController):
         for attempt in range(1, max_attempts + 1):
             if not self._running:
                 return
-            print(f"[Tlaskan {self.ip}] Connect attempt {attempt}/{max_attempts}...")
             if self._connect_socket(timeout=2.0):
-                print(f"[Tlaskan {self.ip}] Connected")
                 self.DEVICE_CONNECTED.emit(True)
                 self._sock.send(b"AT+RAM_RW=5,1\x0d\x0a")
                 self._sock.send(b"\x01")
@@ -65,11 +63,9 @@ class TlaskanController(SocketDeviceController):
                 self._sock.settimeout(1.0)
                 self._start_communication()
                 return
-            print(f"[Tlaskan {self.ip}] Connect attempt {attempt}/{max_attempts} failed")
             if attempt < max_attempts:
                 time.sleep(2)
         self._running = False
-        print(f"[Tlaskan {self.ip}] Giving up after {max_attempts} attempts — thread closing")
         self.DEVICE_CONNECTED.emit(False)
 
     def _drain_rx(self) -> None:
@@ -192,10 +188,10 @@ class TlaskanController(SocketDeviceController):
     def _on_disconnect(self):
         self._set_ram_register_blind(5, 0)
 
-    def disconnect(self):
+    def close_device(self):
         was_connected = self.connected
         self._running = False
-        super().disconnect()
+        super().close_device()
         if was_connected:
             self.DEVICE_CONNECTED.emit(False)
         self.wait(3000)
@@ -217,5 +213,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print("\nStopping TLASKAN...")
     finally:
-        tls.disconnect()
+        tls.close_device()
         print("TLASKAN connection closed.")

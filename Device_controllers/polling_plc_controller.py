@@ -38,8 +38,8 @@ class PollingPLCController(PLCController):
                     self.PLC_CONNECTED.emit(False)
                     break
                 self._emit_read_data(data)
-            except Exception as e:
-                print(e)
+            except Exception:
+                pass
 
             sleep(0.1)
 

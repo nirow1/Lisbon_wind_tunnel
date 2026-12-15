@@ -6,14 +6,15 @@ from PySide6.QtGui import QIcon, QIntValidator
 from PySide6.QtWidgets import QFileDialog, QHeaderView, QTableWidgetItem, QWidget
 
 from Device_controllers.scale_plc_controller import ScalePLCController
-from Device_controllers.tenso_scanner_controller import TensoScannerController
 from Device_controllers.tlaskan_controller import TlaskanController
 from Device_controllers.tunnel_plc_controller import TunnelPLCController
+from Gui.Custom_functions.saving_thread import SavingThread
 from Qt_files.Qt_python.ui_wind_tunnel_settings_view import Ui_Form
 
 
 class SettingsView(QWidget):
     RETURN_TO_MAIN = Signal()
+    TUNNEL_SAVE_HZ = Signal(int)
 
     def __init__(self, plc: TunnelPLCController, scales: ScalePLCController, tlaskans: list[TlaskanController]):
         QWidget.__init__(self)
@@ -31,11 +32,12 @@ class SettingsView(QWidget):
         self.plc = plc
         self.scales = scales
         self.tlaskans = tlaskans
-        self._initial_graphical_changes()
-        self._bind_buttons()
-        self._bind_emits()
+        self._init_pid_page()
+        self._init_balances_page()
+        self._init_acquisition_page()
 
-    def _initial_graphical_changes(self):
+    #___________________________ PID page______________________
+    def _init_pid_page(self):
         order = [0, 30, 34, 38, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76.1, 76.2, 78, 80]
         for row in range(len(order)):
             default = self.default_values[row] if row < len(self.default_values) else ""
@@ -49,43 +51,9 @@ class SettingsView(QWidget):
 
             self.ui.pid_tw.setItem(row, 2, QTableWidgetItem(""))
 
-        self.ui.load_coefs_btn.setIcon(QIcon("./App_data/dir_icon.png"))
-        self.ui.coefficient_tw.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        self._load_coeff_table(*self.scales.get_coefficients())
-
-        self.ui.tenso_frequency_le.setValidator(
-            QIntValidator(TensoScannerController.CSV_HZ_MIN, TensoScannerController.CSV_HZ_MAX, self)
-        )
-        self.ui.tenso_frequency_le.setPlaceholderText(
-            f"{TensoScannerController.CSV_HZ_MIN}-{TensoScannerController.CSV_HZ_MAX}"
-        )
-
-        validator = QIntValidator(TlaskanController.CSV_HZ_MIN, TlaskanController.CSV_HZ_MAX, self)
-        for line_edit, cur_label in (
-            (self.ui.tlaskan_1_frequency_le, self.ui.tlaskan_1_cur_acq),
-            (self.ui.tlaskan_2_frequency_le, self.ui.tlaskan_2_cur_acq),
-        ):
-            line_edit.setValidator(validator)
-            line_edit.setPlaceholderText(f"{TlaskanController.CSV_HZ_MIN}-{TlaskanController.CSV_HZ_MAX}")
-            cur_label.setText(str(TlaskanController.DEFAULT_CSV_HZ))
-
-    def _bind_buttons(self):
-        self.ui.balances_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.balances_pg))
         self.ui.pid_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.pid_pg))
-        self.ui.acquisition_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.acquisition_pg))
-
         self.ui.save_pid_btn.clicked.connect(self._set_values)
         self.ui.default_pid_btn.clicked.connect(self._set_defaults)
-
-        self.ui.save_balance_btn.clicked.connect(self._save_coefficients)
-        self.ui.default_balance_btn.clicked.connect(self._load_default_coefficients)
-        self.ui.load_coefs_btn.clicked.connect(self._load_coefficients)
-
-        self.ui.tenso_frequency_bnt.clicked.connect(self._set_tenso_save_frequency)
-        self.ui.tlaskan_1_frequency_bnt.clicked.connect(lambda: self._set_tlaskan_save_frequency(0))
-        self.ui.tlaskan_2_frequency_bnt_3.clicked.connect(lambda: self._set_tlaskan_save_frequency(1))
-
-    def _bind_emits(self):
         # PLC_CONNECTED emits bool — call _confirm_changes only on connect
         self.plc.PLC_CONNECTED.connect(lambda connected: self._check_parameters() if connected else None)
 
@@ -129,6 +97,17 @@ class SettingsView(QWidget):
             current_item = QTableWidgetItem(str(data_dict.get(key, "")))
             current_item.setFlags(current_item.flags() & ~Qt.ItemFlag.ItemIsEditable)
             self.ui.pid_tw.setItem(row, 1, current_item)
+
+    #___________________________ Balances page______________________
+    def _init_balances_page(self):
+        self.ui.load_coefs_btn.setIcon(QIcon("./App_data/dir_icon.png"))
+        self.ui.coefficient_tw.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self._load_coeff_table(*self.scales.get_coefficients())
+
+        self.ui.balances_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.balances_pg))
+        self.ui.save_balance_btn.clicked.connect(self._save_coefficients)
+        self.ui.default_balance_btn.clicked.connect(self._load_default_coefficients)
+        self.ui.load_coefs_btn.clicked.connect(self._load_coefficients)
 
     def _save_coefficients(self):
         values = self._read_coeff_table()
@@ -183,12 +162,44 @@ class SettingsView(QWidget):
             return None
         return coeffs, offsets
 
+    #___________________________ Acquisition page______________________
+    def _init_acquisition_page(self):
+        self.ui.tenso_frequency_le.setValidator(
+            QIntValidator(ScalePLCController.CSV_HZ_MIN, ScalePLCController.CSV_HZ_MAX, self)
+        )
+        self.ui.tenso_frequency_le.setPlaceholderText(
+            f"{ScalePLCController.CSV_HZ_MIN}-{ScalePLCController.CSV_HZ_MAX}"
+        )
+
+        validator = QIntValidator(TlaskanController.CSV_HZ_MIN, TlaskanController.CSV_HZ_MAX, self)
+        for line_edit, cur_label in (
+            (self.ui.tlaskan_1_frequency_le, self.ui.tlaskan_1_cur_acq),
+            (self.ui.tlaskan_2_frequency_le, self.ui.tlaskan_2_cur_acq),
+        ):
+            line_edit.setValidator(validator)
+            line_edit.setPlaceholderText(f"{TlaskanController.CSV_HZ_MIN}-{TlaskanController.CSV_HZ_MAX}")
+            cur_label.setText(str(TlaskanController.DEFAULT_CSV_HZ))
+
+        self.ui.tunnel_frequency_le.setValidator(
+            QIntValidator(SavingThread.SAVE_HZ_MIN, SavingThread.SAVE_HZ_MAX, self)
+        )
+        self.ui.tunnel_frequency_le.setPlaceholderText(
+            f"{SavingThread.SAVE_HZ_MIN}-{SavingThread.SAVE_HZ_MAX}"
+        )
+        self.ui.tunnel_cur_acq.setText(str(SavingThread.DEFAULT_SAVE_HZ))
+
+        self.ui.acquisition_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.acquisition_pg))
+        self.ui.tenso_frequency_bnt.clicked.connect(self._set_tenso_save_frequency)
+        self.ui.tlaskan_1_frequency_bnt.clicked.connect(lambda: self._set_tlaskan_save_frequency(0))
+        self.ui.tlaskan_2_frequency_bnt_3.clicked.connect(lambda: self._set_tlaskan_save_frequency(1))
+        self.ui.tunnel_frequency_bnt.clicked.connect(self._set_tunnel_save_frequency)
+
     def _set_tenso_save_frequency(self):
         text = self.ui.tenso_frequency_le.text().strip()
         if not text:
             return
         hz = int(text)
-        if not (TensoScannerController.CSV_HZ_MIN <= hz <= TensoScannerController.CSV_HZ_MAX):
+        if not (ScalePLCController.CSV_HZ_MIN <= hz <= ScalePLCController.CSV_HZ_MAX):
             return
         self.scales.set_tenso_save_frequency(hz)
 
@@ -207,3 +218,17 @@ class SettingsView(QWidget):
         self.tlaskans[index].set_csv_save_frequency(hz)
         line_edits[index].setText(str(hz))
         cur_labels[index].setText(str(hz))
+
+    def _set_tunnel_save_frequency(self):
+        text = self.ui.tunnel_frequency_le.text().strip()
+        if not text:
+            return
+        try:
+            hz = int(text)
+        except ValueError:
+            return
+        if not (SavingThread.SAVE_HZ_MIN <= hz <= SavingThread.SAVE_HZ_MAX):
+            return
+        self.TUNNEL_SAVE_HZ.emit(hz)
+        self.ui.tunnel_frequency_le.setText(str(hz))
+        self.ui.tunnel_cur_acq.setText(str(hz))

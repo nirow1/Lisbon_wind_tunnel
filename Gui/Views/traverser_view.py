@@ -198,8 +198,8 @@ class TraverserView(QWidget):
                 if self.stop_plan:
                     self.stop_plan = False
                     break
-        except Exception as e:
-            print(f"Test plan error: {e}")
+        except Exception:
+            pass
         finally:
             plan_tab.show_message(False)
             self.TEST_RUNNING.emit(False)

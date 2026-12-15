@@ -37,7 +37,7 @@ class InfoPanel(QWidget):
 
         self.configuration_data = { "frequency": 0.0, "velocity": 0.0, "pid": False}
 
-        self.save_thread = SavingThread(200)
+        self.save_thread = SavingThread()
 
         self.float_validator = FloatValidator(0, 50)
         self.ui.set_velocity_le.setValidator(self.float_validator)
@@ -197,12 +197,16 @@ class InfoPanel(QWidget):
         if connected:
             if not self.ui.stop_tunnel_btn.isEnabled():
                 self.ui.start_tunnel_btn.setEnabled(True)
+                self.set_check_btn_state(True)
         else:
             self.ui.start_tunnel_btn.setEnabled(False)
             self.ui.stop_tunnel_btn.setEnabled(False)
+            self.set_check_btn_state(False)
 
     def set_ready(self, ready: bool):
         """Enable Start only when drive reports ready and tunnel is not running."""
+        if self.ui.plc_not_connected_lbl.isVisible():
+            return
         if self.ui.stop_tunnel_btn.isEnabled():
             return
         self.ui.start_tunnel_btn.setEnabled(bool(ready))
@@ -218,7 +222,10 @@ class InfoPanel(QWidget):
         self.ui.stop_tunnel_btn.setEnabled(False)
 
     def _csv_devices(self):
-        return *self.tlaskans, *self.scales.tenso_scanners
+        return *self.tlaskans, self.scales
+
+    def set_save_hz(self, hz: int) -> None:
+        self.save_thread.set_save_hz(hz)
 
     def _start_saving(self):
         self.save_thread.start_saving()
@@ -258,39 +265,24 @@ class InfoPanel(QWidget):
         self._set_buttons_state(True)
 
     def disconnect_tunnel(self):
-        print("[disconnect] Starting tunnel disconnect...")
         self._change_connect_btns_state(True)
         self.set_available(False)
 
-        targets = [
-            ("tlaskan[0]", self.tlaskans[0]),
-            ("tlaskan[1]", self.tlaskans[1]),
-            ("scales", self.scales),
-            ("tunnel_plc", self.tunnel_plc),
-            ("driver_3d", self.driver_3d),
-            ("driver_2d", self.driver_2d),
-        ]
-
-        failed = []
-        for name, device in targets:
+        for device in (
+            self.tlaskans[0],
+            self.tlaskans[1],
+            self.scales,
+            self.tunnel_plc,
+            self.driver_3d,
+            self.driver_2d,
+        ):
             try:
-                print(f"[disconnect] Disconnecting {name}...")
-                device.disconnect()
-                print(f"[disconnect] OK: {name} closed gracefully")
-            except Exception as e:
-                failed.append(name)
-                print(f"[disconnect] FAIL: {name} — {type(e).__name__}: {e}")
+                device.close_device()
+            except Exception:
+                pass
 
-        try:
-            self._set_buttons_state(False)
-            print("[disconnect] UI buttons reset")
-        except Exception as e:
-            print(f"[disconnect] FAIL: UI buttons reset — {type(e).__name__}: {e}")
-
-        if failed:
-            print(f"[disconnect] Finished with failures: {', '.join(failed)}")
-        else:
-            print("[disconnect] Finished — all connections closed gracefully")
+        self.set_buttons_state(False)
+        self.set_check_btn_state(False)
 
     def _change_connect_btns_state(self, state: bool):
         self.ui.connect_tunel_btn.setVisible(state)

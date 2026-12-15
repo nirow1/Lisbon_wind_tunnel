@@ -49,8 +49,7 @@ class SocketDeviceController(QThread):
             self._sock = sock
             self.connected = True
             return True
-        except Exception as e:
-            print(f"Failed to connect to {self.ip}:{self.port}: {e}")
+        except Exception:
             self._sock = None
             self.connected = False
             return False
@@ -65,15 +64,15 @@ class SocketDeviceController(QThread):
             time.sleep(0.05)
             self._sock.sendall(bytes([value]))
             time.sleep(0.05)
-        except Exception as e:
-            print(f"Blind write reg {reg} failed: {e}")
+        except Exception:
+            pass
 
     def _close_socket(self):
         if self._sock is not None:
             try:
                 self._sock.close()
-            except Exception as e:
-                print(f"Error closing socket {self.ip}: {e}")
+            except Exception:
+                pass
             self._sock = None
 
     def _join_worker_thread(self, timeout: float | None = 2.0):
@@ -84,7 +83,9 @@ class SocketDeviceController(QThread):
     def _on_disconnect(self):
         """Subclass hook: stop measurement on the device before closing the socket."""
 
-    def disconnect(self):
+    def close_device(self):
+        # Not named disconnect: that name is QObject.disconnect, and PySide
+        # uses the Qt method on subclasses that only inherit a Python override.
         self.connected = False
         try:
             if self._sock is not None:
@@ -94,8 +95,8 @@ class SocketDeviceController(QThread):
                 except Exception:
                     pass
                 self._on_disconnect()
-        except Exception as e:
-            print(f"Error stopping device {self.ip}: {e}")
+        except Exception:
+            pass
 
         self._join_worker_thread()
         self._close_socket()

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'wind_tunnel_settings_viewoNpake.ui'
+## Form generated from reading UI file 'wind_tunnel_settings_viewMnpBno.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.2
 ##
@@ -588,7 +588,7 @@ class Ui_Form(object):
         self.tunnel_frequency_le.setPlaceholderText(QCoreApplication.translate("Form", u"1-10", None))
         self.tunnel_frequency_bnt.setText(QCoreApplication.translate("Form", u"Set", None))
         self.label_9.setText(QCoreApplication.translate("Form", u"Currently:", None))
-        self.tunnel_cur_acq.setText(QCoreApplication.translate("Form", u"10", None))
+        self.tunnel_cur_acq.setText(QCoreApplication.translate("Form", u"5", None))
         self.label_19.setText(QCoreApplication.translate("Form", u"Hz", None))
     # retranslateUi
 

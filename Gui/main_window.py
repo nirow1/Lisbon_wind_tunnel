@@ -88,6 +88,7 @@ class MainWindow(QMainWindow):
 
     def _handle_emits(self):
         self.settings_pg.RETURN_TO_MAIN.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.config_view))
+        self.settings_pg.TUNNEL_SAVE_HZ.connect(self.info_panel.set_save_hz)
         self.config_view.TEST_RUNNING.connect(
             lambda running: self.info_panel.set_buttons_state(not running)
         )
@@ -157,12 +158,6 @@ class MainWindow(QMainWindow):
         self.traverser_view.show_alert_message()
 
     def on_app_exit(self):
-        self.tunnel_plc.disconnect()
-        self.driver_3d_plc.disconnect()
-        self.driver_2d_plc.disconnect()
-        self.scale_plc.disconnect()
-        self.tlaskans[0].disconnect()
-        self.tlaskans[1].disconnect()
         self.info_panel.disconnect_tunnel()
 
     @staticmethod

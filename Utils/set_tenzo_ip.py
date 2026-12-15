@@ -56,16 +56,16 @@ class FJtechIPSocket(socket.socket):
             self.close()
             logging.getLogger('main_logger').warning('Socket ' + self._socket_name + ' disconnected.')
             return True
-        except Exception as e:
-            print(e)
+        except Exception:
+            return False
 
     def fj_write_data_safe(self, data):
         try:
             if self.sendall(data.encode('ascii')):
                 logging.getLogger('comm_logger').warning('--WRITE--> FAILED TO WRITE %s' % data)
             logging.getLogger('comm_logger').info('--WRITE--> %s' % data)
-        except Exception as e:
-            print(e)
+        except Exception:
+            pass
 
     def fj_read_line_from_socket(self):
         buffer = b''

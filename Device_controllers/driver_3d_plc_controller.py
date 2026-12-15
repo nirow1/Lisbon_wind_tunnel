@@ -25,8 +25,7 @@ class Driver3DPLCController(PollingPLCController):
             return [{"x": position_data[0], "y": position_data[1], "z": position_data[2]},
                     {"ready": stats_data[0], "moving": stats_data[2], "allhoomed": stats_data[10]}]
 
-        except Exception as e:
-            print(e)
+        except Exception:
             return None
 
     def _on_plc_connected(self, connected: bool = True) -> None:

@@ -50,7 +50,6 @@ class DeviceCsvLogger:
             if self._header:
                 self._writer.writerow(self._header)
             self._file.flush()
-            print(f"CSV logging to: {path}")
 
     def stop(self) -> None:
         with self._lock:
@@ -61,8 +60,8 @@ class DeviceCsvLogger:
             try:
                 self._file.flush()
                 self._file.close()
-            except Exception as e:
-                print(f"Error closing CSV: {e}")
+            except Exception:
+                pass
             self._file = None
             self._writer = None
 

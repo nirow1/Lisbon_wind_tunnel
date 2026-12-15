@@ -40,7 +40,6 @@ class PLCController(QThread):
             if not self._active:
                 return
             try:
-                print(f"[PLC {self.ip}] Connect attempt {attempt}/{max_attempts}...")
                 self.plc = client.Client()
                 self.plc.connect(self.ip, 0, 1)
                 if not self._active:
@@ -51,12 +50,10 @@ class PLCController(QThread):
                     return
                 self.connected = self.plc.get_connected()
                 if self.connected:
-                    print(f"[PLC {self.ip}] Connected")
                     self.PLC_CONNECTED.emit(True)
                     return
-                print(f"[PLC {self.ip}] Connect returned not connected")
-            except Exception as e:
-                print(f"[PLC {self.ip}] Connect attempt {attempt}/{max_attempts} failed: {e}")
+            except Exception:
+                pass
 
             if attempt < max_attempts:
                 # Interruptible backoff so disconnect does not wait a full 5s
@@ -67,7 +64,6 @@ class PLCController(QThread):
 
         self._active = False
         self.connected = False
-        print(f"[PLC {self.ip}] Giving up after {max_attempts} attempts — thread closing")
         self.PLC_CONNECTED.emit(False)
 
     # -------- Write functions ---------
@@ -79,8 +75,7 @@ class PLCController(QThread):
     def _ping_watchdog(self):
         try:
             self._write_plc_int(self.write_nb, 0, self.watchdog_count)
-        except Exception as e:
-            print(e)
+        except Exception:
             self._stop_timers()
 
     # -------- Helper functions ---------
@@ -118,8 +113,8 @@ class PLCController(QThread):
 
                 self.plc.db_write(db, pos, buffer)
 
-            except Exception as e:
-                print(f"[ERROR] _write_plc_data: {e}")
+            except Exception:
+                pass
 
     def _write_plc_bool_byte(self, db: int, offset: int, state: int):
         """Write a single-bit boolean as a full byte (only bit 0 used)."""
@@ -146,14 +141,15 @@ class PLCController(QThread):
             try:
                 msg = self.plc.db_read(db, pos, size)
                 return struct.unpack(frm, msg)
-            except Exception as e:
-                print(f"[ERROR] _read_plc_data: {e}")
+            except Exception:
                 return None
 
     def _stop_timers(self):
         self._watchdog_timer.stop()
 
-    def disconnect(self):
+    def close_device(self):
+        # Not named disconnect: that name is QObject.disconnect, and PySide
+        # uses the Qt method on subclasses that only inherit a Python override.
         was_connected = self.connected
         self._active = False
         self.connected = False
@@ -164,8 +160,8 @@ class PLCController(QThread):
         try:
             if getattr(self, "plc", None) is not None:
                 self.plc.disconnect()
-        except Exception as e:
-            print(e)
+        except Exception:
+            pass
         if was_connected:
             self.PLC_CONNECTED.emit(False)
         self.quit()

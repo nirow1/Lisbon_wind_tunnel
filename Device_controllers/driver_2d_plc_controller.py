@@ -21,8 +21,7 @@ class Driver2DPLCController(PollingPLCController):
             return [{"x": position_data[0], "y": position_data[1]},
                     {"ready": stats_data[0], "moving": stats_data[2]}]
 
-        except Exception as e:
-            print(e)
+        except Exception:
             return None
 
     def _emit_read_data(self, data):

@@ -55,8 +55,8 @@ class LineChart(QChartView):
 
             self.update()
             self.count += 1
-        except Exception as e:
-            print(e)
+        except Exception:
+            pass
 
 
 class TimedLineChart(QChartView):
