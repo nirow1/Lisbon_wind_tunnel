@@ -15,6 +15,9 @@ from Utils.static_methods import add_sec_to_current_time
 class ConfigurationView(QWidget):
     RETURN_TO_MAIN = Signal()
     TEST_RUNNING = Signal(bool)
+    SHOW_PLAN_MESSAGE = Signal(bool)
+    RESET_PLAN = Signal()
+    HIGHLIGHT_PLAN = Signal()
 
     def __init__(self, plc: TunnelPLCController):
         QWidget.__init__(self)
@@ -53,18 +56,21 @@ class ConfigurationView(QWidget):
 
     def _bind_emits(self):
         self.tunnel_plc.SENSOR_VALUES.connect(self._handle_plc_data)
+        self.SHOW_PLAN_MESSAGE.connect(self.test_plan_wg.show_message)
+        self.RESET_PLAN.connect(self.test_plan_wg.reset_highlight)
+        self.HIGHLIGHT_PLAN.connect(self.test_plan_wg.highlight_next_row)
 
     def _start_test_plan(self):
-        Thread(target=self._run_test_plan, daemon=True).start()
-
-    def _run_test_plan(self):
         test_plan = self.test_plan_wg.get_test_plan()
+        Thread(target=self._run_test_plan, args=(test_plan,), daemon=True).start()
+
+    def _run_test_plan(self, test_plan):
         self.TEST_RUNNING.emit(True)
-        self.test_plan_wg.reset_highlight()
-        self.test_plan_wg.show_message(True)
+        self.RESET_PLAN.emit()
+        self.SHOW_PLAN_MESSAGE.emit(True)
         self.tunnel_plc.start_engine()
         for row in test_plan:
-            self.test_plan_wg.highlight_next_row()
+            self.HIGHLIGHT_PLAN.emit()
 
             # velocity set → PID regulation (False); frequency set → frequency mode (True)
             use_frequency = row[1] == ""
@@ -84,7 +90,7 @@ class ConfigurationView(QWidget):
         # (velocity/frequency zeroing is handled inside stop_engine)
         self.tunnel_plc.switch_pid(False)
         self.tunnel_plc.stop_engine()
-        self.test_plan_wg.show_message(False)
+        self.SHOW_PLAN_MESSAGE.emit(False)
         self.TEST_RUNNING.emit(False)
     
     def _stop_test_plan(self):

@@ -1,0 +1,26 @@
+---
+description: Agents must never modify Qt_files; notify the user instead
+alwaysApply: true
+---
+
+# Qt files are user-owned
+
+Never create, edit, delete, rename, move, or regenerate anything under `Qt_files/`. That includes `.ui` files and generated Python in `Qt_files/Qt_python/` (for example `ui_wind_tunnel_scale_view.py`).
+
+Reading these files to understand widgets, object names, and layouts is allowed.
+
+When a task needs a change there:
+
+1. Stop before touching `Qt_files/`.
+2. Tell the user what to change: file path, widget or object name, property, and the intended value or layout change.
+3. Continue only with work outside `Qt_files/`.
+
+```text
+Qt change needed (please edit this yourself):
+
+File: Qt_files/wind_tunnel_scale_view.ui
+Widget: tareButton (QPushButton)
+Change: set text to "Tare scale"
+```
+
+Do not apply the Qt change yourself, and do not regenerate the `ui_*.py` files.

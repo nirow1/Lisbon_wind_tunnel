@@ -15,6 +15,7 @@ from Qt_files.Qt_python.ui_wind_tunnel_settings_view import Ui_Form
 class SettingsView(QWidget):
     RETURN_TO_MAIN = Signal()
     TUNNEL_SAVE_HZ = Signal(int)
+    PID_CURRENT = Signal(list)
 
     def __init__(self, plc: TunnelPLCController, scales: ScalePLCController, tlaskans: list[TlaskanController]):
         QWidget.__init__(self)
@@ -24,8 +25,8 @@ class SettingsView(QWidget):
         self._average_speed = [0]
         self._req_velocity: float = 0.0
 
-        self.default_values = [0.0010000000474974513, 6.0, 0, 10.0,1.0, 25.0, '', 0.699999988079071, 20.0, 4.0,
-                               0.10000000149011612, 10.0, 0, 0, 256, 1]
+        self.default_values = [0, 0.0010000000474974513, 6.0, 256, 5.0, 0.25, 25.0, 0.699999988079071,
+                               0.699999988079071, 30.0, 4.0, 0.05000000074505806, 10.0, 0, 0, 256, 1.25]
 
         self.regulation: bool = False
 
@@ -51,6 +52,7 @@ class SettingsView(QWidget):
 
             self.ui.pid_tw.setItem(row, 2, QTableWidgetItem(""))
 
+        self.PID_CURRENT.connect(self._show_pid_current)
         self.ui.pid_btn.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.pid_pg))
         self.ui.save_pid_btn.clicked.connect(self._set_values)
         self.ui.default_pid_btn.clicked.connect(self._set_defaults)
@@ -86,15 +88,18 @@ class SettingsView(QWidget):
         data_dict = {
             0: data[0], 2: data[1], 6: data[2], 10: data[3], 14: data[4],
             18: data[5], 22: data[6], 26: data[7], 30: data[8], 34: data[9], 38: bool_38,
-            40: data[11], 44: data[12], 48: data[13], 50: data[14], 56: data[15], 60: data[16],
+            40: data[11], 44: data[12], 48: data[13], 52: data[14], 56: data[15], 60: data[16],
             64: data[17], 68: data[18], 72: data[19],
             76.1: (bool_76 >> 1) & 1, 76.2: (bool_76 >> 2) & 1,
             78: bool_78, 80: data[22]
         }
 
         order = [0, 30, 34, 38, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76.1, 76.2, 78, 80]
-        for row, key in enumerate(order):
-            current_item = QTableWidgetItem(str(data_dict.get(key, "")))
+        self.PID_CURRENT.emit([data_dict.get(key, "") for key in order])
+
+    def _show_pid_current(self, values: list):
+        for row, value in enumerate(values):
+            current_item = QTableWidgetItem(str(value))
             current_item.setFlags(current_item.flags() & ~Qt.ItemFlag.ItemIsEditable)
             self.ui.pid_tw.setItem(row, 1, current_item)
 

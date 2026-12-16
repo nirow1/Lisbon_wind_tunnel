@@ -1,7 +1,8 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from threading import Thread
 from time import sleep
 
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
 from Device_controllers.scale_plc_controller import ScalePLCController
@@ -12,6 +13,10 @@ from Utils.static_methods import add_sec_to_current_time
 
 
 class ScaleView(QWidget):
+    SHOW_PLAN_MESSAGE = Signal(bool)
+    RESET_PLAN = Signal()
+    HIGHLIGHT_PLAN = Signal()
+
     def __init__(self, scale_controller: ScalePLCController):
         QWidget.__init__(self)
         self.ui = Ui_Form()
@@ -65,6 +70,10 @@ class ScaleView(QWidget):
         self.ui.stop_scale_btn.clicked.connect(self.scales.stop_driver)
         self.ui.tare_btn.clicked.connect(self.scales.tare)
 
+        self._bind_sinusoid("pitch", self.ui.pitch_chb, self.ui.pitch_altitude_le, self.ui.pitch_offset_le, self.ui.pitch_frequency_le)
+        self._bind_sinusoid("roll", self.ui.roll_chb, self.ui.roll_altitude_le, self.ui.roll_offset_le, self.ui.roll_frequency_le)
+        self._bind_sinusoid("yaw", self.ui.yaw_chb, self.ui.yaw_altitude_le, self.ui.yaw_offset_le, self.ui.yaw_frequency_le)
+
         self.test_plan_wg.ui.start_test_plan_btn.clicked.connect(self._start_test_plan)
         self.test_plan_wg.ui.stop_test_plan_btn.clicked.connect(self._stop_plan)
 
@@ -72,6 +81,9 @@ class ScaleView(QWidget):
         self.scales.POS_DATA.connect(self._handle_pos_data)
         self.scales.SCALE_DATA.connect(self._handle_scale_data)
         self.scales.PLC_CONNECTED.connect(self._on_plc_connected)
+        self.SHOW_PLAN_MESSAGE.connect(self.test_plan_wg.show_message)
+        self.RESET_PLAN.connect(self.test_plan_wg.reset_highlight)
+        self.HIGHLIGHT_PLAN.connect(self.test_plan_wg.highlight_next_row)
 
     def _on_plc_connected(self, connected: bool):
         self.ui.connected_message_wg.setVisible(not connected)
@@ -94,6 +106,25 @@ class ScaleView(QWidget):
         self.ui.mz_lbl.setText(f"{values[5]:.2f}")
         self.scale_chart.update_chart(values)
 
+    def _bind_sinusoid(self, axis: str, toggle, amplitude_le, offset_le, frequency_le) -> None:
+        toggle.toggled.connect(
+            lambda enabled: self._apply_sinusoid(enabled, amplitude_le, offset_le, frequency_le, toggle, axis)
+        )
+
+    def _apply_sinusoid(self, enabled: bool, amplitude_le, offset_le, frequency_le, toggle, axis: str) -> None:
+        if not enabled:
+            self.scales.set_sinusoid(False, axis=axis)
+            return
+        try:
+            amplitude = float(amplitude_le.text())
+            frequency = float(frequency_le.text())
+            offset_text = offset_le.text().strip()
+            offset = float(offset_text) if offset_text else 0.0
+        except ValueError:
+            toggle.setChecked(False)
+            return
+        self.scales.set_sinusoid(True, amplitude, frequency, offset, axis)
+
     def _set_parameters(
         self,
         pitch: float | None = None,
@@ -107,15 +138,15 @@ class ScaleView(QWidget):
         )
 
     def _start_test_plan(self):
-        Thread(target=self._run_test_plan, daemon=True).start()
-
-    def _run_test_plan(self):
         test_plan = self.test_plan_wg.get_test_plan()
-        self.test_plan_wg.reset_highlight()
-        self.test_plan_wg.show_message(True)
+        Thread(target=self._run_test_plan, args=(test_plan,), daemon=True).start()
+
+    def _run_test_plan(self, test_plan):
+        self.RESET_PLAN.emit()
+        self.SHOW_PLAN_MESSAGE.emit(True)
         try:
             for row in test_plan:
-                self.test_plan_wg.highlight_next_row()
+                self.HIGHLIGHT_PLAN.emit()
                 self._set_parameters(row[1], row[2], row[3])
                 self._wait_until(add_sec_to_current_time(row[0]))
 
@@ -123,10 +154,10 @@ class ScaleView(QWidget):
                     self.stop_plan = False
                     break
         finally:
-            self.test_plan_wg.show_message(False)
+            self.SHOW_PLAN_MESSAGE.emit(False)
 
     def _wait_until(self, target_time: datetime):
-        while datetime.now(timezone.utc) < target_time and not self.stop_plan:
+        while datetime.now(UTC) < target_time and not self.stop_plan:
             sleep(0.1)
 
     def _stop_plan(self):

@@ -1,5 +1,6 @@
 import csv
 import os
+import time
 from datetime import datetime
 
 from PySide6.QtCore import QObject, QTimer
@@ -64,7 +65,8 @@ class SavingThread(QObject):
         if not self._save_path:
             self._update_save_path()
 
-        self.data_to_save["time"] = datetime.now().strftime("%H:%M:%S")
+        # Same units as the scale CSV: device microseconds floored to milliseconds.
+        self.data_to_save["time"] = int(time.time() * 1_000_000) // 1000
 
         write_header = self.reset_save_file or not os.path.exists(self._save_path)
         mode = "w" if self.reset_save_file else "a"

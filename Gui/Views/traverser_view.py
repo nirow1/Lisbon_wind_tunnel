@@ -13,9 +13,18 @@ from Gui.Custom_widgets.pos_field_view import PositionFieldWidget
 from Qt_files.Qt_python.ui_wind_tunnel_traverser_view import Ui_Form
 from Utils.static_methods import add_sec_to_current_time
 
+# 2D ready/moving stay 0 after the axis has arrived, so the plan follows position.
+_2D_ARRIVAL_TOLERANCE = 0.05
+
 
 class TraverserView(QWidget):
     TEST_RUNNING = Signal(bool)
+    SHOW_2D_PLAN_MESSAGE = Signal(bool)
+    RESET_2D_PLAN = Signal()
+    HIGHLIGHT_2D_PLAN = Signal()
+    SHOW_3D_PLAN_MESSAGE = Signal(bool)
+    RESET_3D_PLAN = Signal()
+    HIGHLIGHT_3D_PLAN = Signal()
 
     def __init__(self, plc_3d: Driver3DPLCController, plc_2d: Driver2DPLCController):
         QWidget.__init__(self)
@@ -26,8 +35,10 @@ class TraverserView(QWidget):
         self.plc_3d = plc_3d
         self.plc_2d = plc_2d
 
-        self.ready = 1
-        self.moving = 0
+        self.ready_2d = 1
+        self.moving_2d = 0
+        self.ready_3d = 1
+        self.moving_3d = 0
 
         self.current_x_2d = 0.0
         self.current_y_2d = 0.0
@@ -91,11 +102,18 @@ class TraverserView(QWidget):
 
     def _bind_emits(self):
         self.plc_3d.DRIVERS_POS.connect(self._show_3d_drivers_pos)
-        self.plc_3d.STATUS_DATA.connect(self.set_status_data)
+        self.plc_3d.STATUS_DATA.connect(self._set_3d_status)
         self.plc_3d.PLC_CONNECTED.connect(self._on_plc_3d_connected)
         self.plc_2d.DRIVERS_POS.connect(self._show_2d_drivers_pos)
+        self.plc_2d.STATUS_DATA.connect(self._set_2d_status)
         self.plc_2d.PLC_CONNECTED.connect(self._on_plc_2d_connected)
         self.TEST_RUNNING.connect(self._set_buttons_state)
+        self.SHOW_2D_PLAN_MESSAGE.connect(self.test_plan_2d.show_message)
+        self.RESET_2D_PLAN.connect(self.test_plan_2d.reset_highlight)
+        self.HIGHLIGHT_2D_PLAN.connect(self.test_plan_2d.highlight_next_row)
+        self.SHOW_3D_PLAN_MESSAGE.connect(self.test_plan_3d.show_message)
+        self.RESET_3D_PLAN.connect(self.test_plan_3d.reset_highlight)
+        self.HIGHLIGHT_3D_PLAN.connect(self.test_plan_3d.highlight_next_row)
 
     def _on_plc_3d_connected(self, connected: bool):
         self.ui.connected_message_wg_2.setVisible(not connected)
@@ -103,9 +121,16 @@ class TraverserView(QWidget):
     def _on_plc_2d_connected(self, connected: bool):
         self.ui.connected_message_wg.setVisible(not connected)
 
-    def set_status_data(self, status_data: dict):
-        self.ready = status_data.get("ready", 0)
-        self.moving = status_data.get("moving", 0)
+    def _set_2d_status(self, status_data: dict):
+        self.ready_2d = status_data.get("ready", 0)
+        self.moving_2d = status_data.get("moving", 0)
+
+    def _set_3d_status(self, status_data: dict):
+        self.ready_3d = status_data.get("ready", 0)
+        self.moving_3d = status_data.get("moving", 0)
+
+    def _driver_3d_settled(self) -> bool:
+        return bool(self.ready_3d) and not self.moving_3d
 
     def show_alert_message(self,):
         self.ui.pg_2d_btn.hide()
@@ -157,62 +182,83 @@ class TraverserView(QWidget):
         self.ui.set_pos_y_2d_le.setText(str(hor_pos))
 
     def _start_test_plan(self):
-        Thread(
-            target=self._run_test_plan,
-            args=(
-                self.test_plan_2d.get_test_plan(),
-                self.set_all_positions_2d,
-                self.test_plan_2d,
-            ),
-            daemon=True,
-        ).start()
+        test_plan = self.test_plan_2d.get_test_plan()
+        Thread(target=self._run_2d_test_plan, args=(test_plan,), daemon=True).start()
 
     def _start_3d_test_plan(self):
-        Thread(
-            target=self._run_test_plan,
-            args=(
-                self.test_plan_3d.get_test_plan(),
-                self.set_all_positions_3d,
-                self.test_plan_3d,
-            ),
-            daemon=True,
-        ).start()
+        test_plan = self.test_plan_3d.get_test_plan()
+        Thread(target=self._run_3d_test_plan, args=(test_plan,), daemon=True).start()
 
-    def _run_test_plan(self, test_plan: list, set_positions, plan_tab: TestPlanTab):
+    def _run_2d_test_plan(self, test_plan):
         self.TEST_RUNNING.emit(True)
-        plan_tab.reset_highlight()
-        plan_tab.show_message(True)
+        self.RESET_2D_PLAN.emit()
+        self.SHOW_2D_PLAN_MESSAGE.emit(True)
         try:
             for row in test_plan:
-                plan_tab.highlight_next_row()
-
-                positions = [
-                    float(pos) if pos != "" else 0
-                    for pos in row[1:]
-                ]
-
-                set_positions(*positions)
-                self._wait_until_correct_pos()
+                x_pos = self._plan_value(row[1])
+                y_pos = self._plan_value(row[2])
+                target_x = self.current_x_2d if x_pos is None else x_pos
+                target_y = self.current_y_2d if y_pos is None else y_pos
+                self.HIGHLIGHT_2D_PLAN.emit()
+                self.set_all_positions_2d(x_pos, y_pos)
+                self._wait_until_2d_at(target_x, target_y)
                 self._wait_until(add_sec_to_current_time(row[0]))
 
                 if self.stop_plan:
                     self.stop_plan = False
                     break
-        except Exception:
-            pass
         finally:
-            plan_tab.show_message(False)
+            self.SHOW_2D_PLAN_MESSAGE.emit(False)
             self.TEST_RUNNING.emit(False)
+
+    def _run_3d_test_plan(self, test_plan):
+        self.TEST_RUNNING.emit(True)
+        self.RESET_3D_PLAN.emit()
+        self.SHOW_3D_PLAN_MESSAGE.emit(True)
+        try:
+            for row in test_plan:
+                self.HIGHLIGHT_3D_PLAN.emit()
+                self.set_all_positions_3d(
+                    self._plan_value(row[1]),
+                    self._plan_value(row[2]),
+                    self._plan_value(row[3]),
+                )
+                self._wait_until_correct_pos(self._driver_3d_settled)
+                self._wait_until(add_sec_to_current_time(row[0]))
+
+                if self.stop_plan:
+                    self.stop_plan = False
+                    break
+        finally:
+            self.SHOW_3D_PLAN_MESSAGE.emit(False)
+            self.TEST_RUNNING.emit(False)
+
+    @staticmethod
+    def _plan_value(value):
+        # Blank cells stay None so that axis keeps its current position.
+        if value == "":
+            return None
+        return float(value)
 
     def _wait_until(self, target_time: datetime):
         while datetime.now(timezone.utc) < target_time and not self.stop_plan:
             sleep(0.1)
 
-    def _wait_until_correct_pos(self):
+    def _wait_until_2d_at(self, target_x: float, target_y: float):
+        while not self.stop_plan and not self._2d_at_target(target_x, target_y):
+            sleep(0.1)
+
+    def _2d_at_target(self, target_x: float, target_y: float) -> bool:
+        return (
+            abs(self.current_x_2d - target_x) <= _2D_ARRIVAL_TOLERANCE
+            and abs(self.current_y_2d - target_y) <= _2D_ARRIVAL_TOLERANCE
+        )
+
+    def _wait_until_correct_pos(self, is_settled):
         # PLC status lags the command; without this settle time the loop exits
         # immediately while still ready/not-moving and every point is fired at once.
         sleep(0.3)
-        while (not self.ready or self.moving) and not self.stop_plan:
+        while not is_settled() and not self.stop_plan:
             sleep(0.1)
 
     def _stop_plan(self):

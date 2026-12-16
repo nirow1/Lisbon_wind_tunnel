@@ -939,7 +939,7 @@ QPushButton:pressed {
           <widget class="QWidget" name="widget_18" native="true">
            <layout class="QGridLayout" name="gridLayout">
             <item row="0" column="0">
-             <widget class="QRadioButton" name="set_velocity_rb">
+             <widget class="DrawnRadioButton" name="set_velocity_rb">
               <property name="minimumSize">
                <size>
                 <width>200</width>
@@ -977,7 +977,7 @@ QPushButton:pressed {
              </widget>
             </item>
             <item row="1" column="0">
-             <widget class="QRadioButton" name="set_frequency_rb">
+             <widget class="DrawnRadioButton" name="set_frequency_rb">
               <property name="minimumSize">
                <size>
                 <width>200</width>
@@ -1150,6 +1150,11 @@ QPushButton:pressed {
    <class>AnimatedToggle</class>
    <extends>QCheckBox</extends>
    <header location="global">Gui/Custom_widgets/toggle</header>
+  </customwidget>
+  <customwidget>
+   <class>DrawnRadioButton</class>
+   <extends>QRadioButton</extends>
+   <header location="global">Gui/Custom_widgets/radio_button</header>
   </customwidget>
  </customwidgets>
  <resources/>

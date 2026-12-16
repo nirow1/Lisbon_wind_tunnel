@@ -15,12 +15,12 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPushButton,
-    QRadioButton,
     QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
+from Gui.Custom_widgets.radio_button import DrawnRadioButton
 from Gui.Custom_widgets.toggle import AnimatedToggle
 
 
@@ -479,7 +479,7 @@ class Ui_Form:
         self.widget_18.setObjectName("widget_18")
         self.gridLayout = QGridLayout(self.widget_18)
         self.gridLayout.setObjectName("gridLayout")
-        self.set_velocity_rb = QRadioButton(self.widget_18)
+        self.set_velocity_rb = DrawnRadioButton(self.widget_18)
         self.set_velocity_rb.setObjectName("set_velocity_rb")
         self.set_velocity_rb.setMinimumSize(QSize(200, 0))
         self.set_velocity_rb.setCheckable(True)
@@ -498,7 +498,7 @@ class Ui_Form:
 
         self.gridLayout.addWidget(self.set_velocity_le, 0, 1, 1, 1)
 
-        self.set_frequency_rb = QRadioButton(self.widget_18)
+        self.set_frequency_rb = DrawnRadioButton(self.widget_18)
         self.set_frequency_rb.setObjectName("set_frequency_rb")
         self.set_frequency_rb.setMinimumSize(QSize(200, 0))
         self.set_frequency_rb.setCheckable(True)

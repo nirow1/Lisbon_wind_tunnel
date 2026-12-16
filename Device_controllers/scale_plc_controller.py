@@ -25,6 +25,15 @@ class ScalePLCController(PollingPLCController):
     DEFAULT_CSV_HZ = 100
     _GUI_EMIT_PERIOD_S = 0.1
 
+    # DB100 byte offsets. Register 26 stays 0 (normal pitch/roll/yaw) unless a sinusoid is on.
+    _SCALE_MODE_BYTE = 26
+    _SINUSOID_RUN_BYTE = 44
+    _SINUSOID_AXES = {
+        "pitch": {"amplitude": 32, "frequency": 40, "offset": 50, "mode": 2},
+        "yaw": {"amplitude": 28, "frequency": 36, "offset": 46, "mode": 1},
+        "roll": {"amplitude": 54, "frequency": 58, "offset": 62, "mode": 3},
+    }
+
     def __init__(self, ip_address="192.168.10.12"):
         super().__init__(ip_address, read_nb=101, write_nb=100, param_nb=4)
         self.tenso_scanners = (TensoScannerController("192.168.10.96"),
@@ -33,6 +42,7 @@ class ScalePLCController(PollingPLCController):
                            "ch1_tso2": 0, "ch2_tso2": 0, "ch3_tso2": 0,}
 
         self._is_all_homed: bool | None = None
+        self._active_sinusoid: str | None = None
         # TEMP: collect samples for column averages
         self._tenso_samples: list[list] = []
         self._tare_offsets = [0.0] * 6
@@ -230,6 +240,9 @@ class ScalePLCController(PollingPLCController):
         super().home_driver(18)
 
     def set_pitch_yaw_roll(self, pitch: float, yaw: float, roll: float) -> None:
+        self._active_sinusoid = None
+        self._set_sinusoid_run(False)
+        self._set_scale_mode(0)
         self.set_pitch(pitch)
         self.set_yaw(yaw)
         self.set_roll(roll)
@@ -243,6 +256,37 @@ class ScalePLCController(PollingPLCController):
 
     def set_roll(self, roll: float):
         self._write_element(10, roll)
+
+    def set_sinusoid(
+        self,
+        enabled: bool,
+        amplitude: float = 0.0,
+        frequency: float = 0.0,
+        offset: float = 0.0,
+        axis: str = "pitch",
+    ) -> None:
+        spec = self._SINUSOID_AXES.get(axis)
+        if spec is None:
+            return
+        if not enabled:
+            if self._active_sinusoid not in (None, axis):
+                return
+            self._set_sinusoid_run(False)
+            self._set_scale_mode(0)
+            self._active_sinusoid = None
+            return
+        self._write_element(spec["amplitude"], float(amplitude))
+        self._write_element(spec["frequency"], float(frequency))
+        self._write_element(spec["offset"], float(offset))
+        self._set_scale_mode(spec["mode"])
+        self._set_sinusoid_run(True)
+        self._active_sinusoid = axis
+
+    def _set_scale_mode(self, mode: int) -> None:
+        self._write_plc_int(self.write_nb, self._SCALE_MODE_BYTE, int(mode))
+
+    def _set_sinusoid_run(self, enabled: bool) -> None:
+        self._write_plc_data(self.write_nb, self._SINUSOID_RUN_BYTE, 1, b'\x01' if enabled else b'\x00')
 
     def close_device(self) -> None:
         for scanner in self.tenso_scanners:
